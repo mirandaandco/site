@@ -38,7 +38,7 @@
   .stage>*{min-width:0}
   .stage{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;
     background:#fff;border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(22,41,90,.12)}
-  .cover{width:100%;border-radius:18px;display:block}
+  .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block;background:#f6efe2}
   .now{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin:0}
   #title{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.15;margin:4px 0 4px;min-height:1.2em}
   #count{margin:0 0 18px;font-weight:700;opacity:.7}
@@ -83,7 +83,7 @@
   <p class="sub-es">¡Dale play, toma tus colores y colorea mientras escuchas!</p>
 
   <section class="stage">
-    <img class="cover" src="cover.jpg" alt="Explore Mexico! Coloring &amp; Activity Book by Miranda &amp; Co.">
+    <video class="cover" src="/logo-reveal.mp4" poster="logo-cover.png" autoplay muted playsinline preload="auto" aria-label="Miranda &amp; Co."></video>
     <div class="info">
       <p class="now">Now playing</p>
       <p id="title">Press play to start!</p>

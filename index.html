@@ -133,6 +133,18 @@ section{padding-block:72px}
 .sec-head{max-width:62ch;margin-bottom:36px}
 .sec-head p{color:var(--muted);margin-top:12px;font-size:1.08rem}
 
+/* music */
+.music{background:var(--sand)}
+.music-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.mcard{display:flex;flex-direction:column;background:var(--surface);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 26px rgba(22,40,90,.10);transition:transform .15s}
+a.mcard:hover{transform:translateY(-4px)}
+.mcard .flagband{height:10px}
+.mcard .mbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mcard h3{font-size:1.5rem}
+.mcard p{color:var(--muted);margin:0}
+.mcard .go{margin-top:auto;padding-top:10px;font:700 1rem var(--display);color:var(--orange)}
+.mcard.soon{opacity:.7}
+.mcard.soon .go{color:var(--muted)}
 /* book */
 .book{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:56px;align-items:center}
 .cover{position:relative}
@@ -262,6 +274,7 @@ footer img{height:60px;width:auto}
       <li><a href="#books" data-i18n="nav_books">Books</a></li>
       <li><a href="#crew" data-i18n="nav_crew">Meet the Crew</a></li>
       <li><a href="#free" data-i18n="nav_free">Explorer Club</a></li>
+      <li><a href="#music" data-i18n="nav_music">Music</a></li>
       <li><a href="#follow" data-i18n="nav_follow">Watch &amp; Follow</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language">
@@ -472,6 +485,34 @@ footer img{height:60px;width:auto}
     </div>
   </section>
 
+  <section id="music" class="music">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="stop" data-i18n="music_stop">Bonus · Color with Music</span>
+        <h2 data-i18n="music_h">Color with the music of each country</h2>
+        <p data-i18n="music_p">Free song lists for little explorers. Press play, grab your crayons and color while you listen to the music of every country in the series.</p>
+      </div>
+      <div class="music-grid">
+        <a class="mcard" href="music/mexico/">
+          <span class="flagband" style="background:linear-gradient(90deg,#006847 0 33%,#fff 33% 66%,#ce1126 66%)"></span>
+          <span class="mbody">
+            <h3>Mexico 🇲🇽</h3>
+            <p data-i18n="music_mx">Cri-Cri, children's rounds, mariachi and marimba: 18 songs to color with.</p>
+            <span class="go" data-i18n="music_go">Press play →</span>
+          </span>
+        </a>
+        <div class="mcard soon">
+          <span class="flagband" style="background:linear-gradient(90deg,#ffcc00 0 33%,#00247d 33% 66%,#cf142b 66%)"></span>
+          <span class="mbody">
+            <h3>Venezuela 🇻🇪</h3>
+            <p data-i18n="music_ve">Joropo, Simón Díaz and songs from the Llanos.</p>
+            <span class="go" data-i18n="music_soon">Coming soon</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="family">
     <div class="wrap">
       <span class="stop" style="color:var(--yellow)" data-i18n="stop4">Stop 4 · For the whole family</span>
@@ -530,7 +571,7 @@ footer img{height:60px;width:auto}
 const FORM_ENDPOINT = "";
 
 const ES = {
-  nav_books:"Libros", nav_crew:"Los exploradores", nav_free:"Club", nav_follow:"Videos y redes",
+  nav_books:"Libros", nav_crew:"Los exploradores", nav_free:"Club", nav_music:"Música", nav_follow:"Videos y redes",
   tag:"✨ Inspirando mentes curiosas",
   h1:"Lugares diferentes. <em>Mentes brillantes.</em>",
   lead:"Libros para colorear y de actividades que llevan a los niños y a sus adultos a recorrer el mundo, un país a la vez. Colorea, resuelve y aprende, en familia.",
@@ -570,6 +611,10 @@ const ES = {
   r_tot:"La tortuga viajera", d_tot:"Acompaña al equipo y se esconde en las páginas. ¿Lo encuentras?", q_tot:"«¡Encuéntrame en cada viaje!»",
   merch:"Muy pronto: stickers, botellas, morrales y más de Miranda & Co.",
   stop3:"Parada 3 · Club de Exploradores", free_h:"Únete al Club de Exploradores",
+  music_stop:"Bonus · Colorea con música", music_h:"Colorea con la música de cada país",
+  music_p:"Listas de canciones gratis para pequeños exploradores. Dale play, toma tus colores y colorea mientras escuchas la música de cada país de la serie.",
+  music_mx:"Cri-Cri, rondas infantiles, mariachi y marimba: 18 canciones para colorear.", music_ve:"Joropo, Simón Díaz y canciones de los Llanos.",
+  music_go:"Dale play →", music_soon:"Muy pronto",
   free_p:"Inscríbete y recibe al instante tres páginas gratis de Explore Venezuela: Toto, el Salto Ángel y el jaguar. Los miembros reciben páginas nuevas, ideas de actividades y las primeras noticias de cada país nuevo.",
   email_l:"Correo electrónico", email_b:"Unirme al club y recibir mis páginas", l_fn:"Nombre", l_ln:"Apellido", l_ph:"Teléfono", opt:"(opcional)", l_co:"País", l_sel:"Elige…", l_ok:"Soy un adulto y quiero recibir noticias, páginas gratis y avisos de nuevos libros de Miranda & Co.", email_note:"Para adultos. Sin spam, puedes darte de baja cuando quieras.",
   dl1:"Toto la tortuga", dl3:"El jaguar",

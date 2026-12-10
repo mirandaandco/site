@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Canta el abecedario! · My Little ABC Adventures · Miranda &amp; Co.</title>
+<meta name="description" content="Canciones del abecedario en español e inglés para trazar y colorear tu libro My Little ABC Adventures. ABC songs in Spanish and English.">
+<meta property="og:title" content="¡Canta el abecedario! · Sing your ABCs!">
+<meta property="og:description" content="ABC songs in Spanish and English, made to go with My Little ABC Adventures by Miranda &amp; Co.">
+<meta property="og:image" content="https://mirandaandco.world/music/mexico/logo-cover.png">
+<meta property="og:url" content="https://mirandaandco.world/abc/">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16295A; --yellow:#F7B500; --cream:#FFF6E5; --pink:#E84C8B;
+    --orange:#F7931E; --green:#2BA84A; --blue:#1E88E5; --purple:#8E44AD;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--navy);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+  .letters{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:14px 8px 4px}
+  .letters span{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;font-size:22px;width:36px;height:36px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;color:#fff}
+  .letters span:nth-child(6n+1){background:var(--pink)} .letters span:nth-child(6n+2){background:var(--orange)}
+  .letters span:nth-child(6n+3){background:var(--green)} .letters span:nth-child(6n+4){background:var(--blue)}
+  .letters span:nth-child(6n+5){background:var(--yellow)} .letters span:nth-child(6n){background:var(--purple)}
+  .picado{display:flex;justify-content:center;gap:10px;padding:0 8px;height:64px;overflow:hidden;
+    background:linear-gradient(var(--cream),var(--cream))}
+  .picado span{flex:0 0 54px;height:56px;clip-path:polygon(0 0,100% 0,100% 82%,83% 100%,67% 82%,50% 100%,33% 82%,17% 100%,0 82%);
+    border-top:4px solid #6b5640}
+  .picado span:nth-child(6n+1){background:var(--pink)} .picado span:nth-child(6n+2){background:var(--orange)}
+  .picado span:nth-child(6n+3){background:var(--green)} .picado span:nth-child(6n+4){background:var(--blue)}
+  .picado span:nth-child(6n+5){background:var(--yellow)} .picado span:nth-child(6n){background:var(--purple)}
+  main{max-width:980px;margin:0 auto;padding:12px 20px 48px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;font-size:18px}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  h1{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:18px 0 6px;text-align:center}
+  h1 em{font-style:normal;color:var(--pink)}
+  .sub{text-align:center;font-size:clamp(17px,2.4vw,21px);margin:0 0 4px;font-weight:700}
+  .sub-es{text-align:center;margin:0 0 26px;opacity:.75;font-weight:600}
+  .stage>*{min-width:0}
+  .stage{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center;
+    background:#fff;border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(22,41,90,.12)}
+  .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block;background:#f6efe2}
+  .now{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);margin:0}
+  #title{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.15;margin:4px 0 4px;min-height:1.2em}
+  #count{margin:0 0 18px;font-weight:700;opacity:.7}
+  .controls{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .btn{border:0;cursor:pointer;font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;color:var(--navy);
+    display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}
+  .btn:active{transform:scale(.94)}
+  .round{width:64px;height:64px;border-radius:50%;background:var(--cream);font-size:26px}
+  .play{width:96px;height:96px;border-radius:50%;background:var(--yellow);font-size:40px;box-shadow:0 8px 0 #c99100}
+  .play:active{box-shadow:0 3px 0 #c99100}
+  .player-wrap{width:356px;max-width:100%}
+  .player-wrap .label{font-size:13px;font-weight:700;opacity:.6;margin:0 0 6px}
+  #player{width:100%!important;max-width:356px;height:200px!important;display:block;border-radius:12px;overflow:hidden;background:#000}
+  .tip{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 6px 18px rgba(22,41,90,.08)}
+  .card h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0 0 6px;font-size:20px}
+  .card p{margin:0;font-size:15.5px}
+  .card .es{margin-top:6px;opacity:.7;font-size:14.5px}
+  .links{text-align:center;margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .pill{display:inline-block;text-decoration:none;font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;padding:12px 22px;border-radius:999px}
+  .pill.navy{background:var(--navy);color:#fff}
+  .pill.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+  footer{text-align:center;font-size:13px;opacity:.6;margin-top:34px}
+  @media (max-width:760px){
+    .stage{grid-template-columns:1fr;padding:18px}
+    .tip{grid-template-columns:1fr}
+    .controls{justify-content:center}
+    .info{text-align:center}
+    .player-wrap{margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="letters" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>Ñ</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
+<main>
+  <a class="brand" href="/"><img src="/mark.png" alt="">Miranda &amp; Co.</a>
+
+  <h1>¡Canta el <em>abecedario!</em></h1>
+  <p class="sub">Dale play, toma tu crayón y traza las letras mientras cantas.</p>
+  <p class="sub-es">Sing your ABCs in Spanish and English while you trace and color!</p>
+
+  <section class="stage">
+    <video class="cover" src="/logo-reveal.mp4" poster="/music/mexico/logo-cover.png" autoplay muted playsinline preload="auto" aria-label="Miranda &amp; Co."></video>
+    <div class="info">
+      <p class="now">Sonando ahora · Now playing</p>
+      <p id="title">¡Dale play para empezar! · Press play!</p>
+      <p id="count">Canciones del ABC</p>
+      <div class="controls">
+        <button class="btn round" id="prev" aria-label="Previous song">⏮</button>
+        <button class="btn play" id="toggle" aria-label="Play">▶</button>
+        <button class="btn round" id="next" aria-label="Next song">⏭</button>
+      </div>
+      <div class="player-wrap">
+        <p class="label">Video</p>
+        <div id="player"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tip">
+    <div class="card">
+      <h3>🔤 Para pequeños exploradores</h3>
+      <p>Canta las letras en español y en inglés mientras trazas con Miranda, Leo y Toto.</p>
+      <p class="es">Sing the letters in Spanish and English while you trace with Miranda, Leo and Toto!</p>
+    </div>
+    <div class="card">
+      <h3>👀 Consejo para adultos</h3>
+      <p>Pon el teléfono boca abajo: la música sigue sonando y los niños siguen trazando. Una página al día es suficiente.</p>
+      <p class="es">Place the phone face down so eyes stay on the page. The music keeps playing.</p>
+    </div>
+    <div class="card">
+      <h3>🛡️ Bueno saber</h3>
+      <p>Las canciones vienen de YouTube y pueden tener anuncios. Escúchenlas con un adulto. Si una no suena, toca ⏭.</p>
+      <p class="es">Songs play from YouTube and may show ads. Please listen with a grown-up.</p>
+    </div>
+  </section>
+
+  <div class="links">
+    <a class="pill navy" href="https://www.youtube.com/@Mirandaandco" target="_blank" rel="noopener">Miranda &amp; Co. en YouTube</a>
+    <a class="pill ghost" href="/#music">Más música para colorear</a>
+    <a class="pill ghost" href="/">Conoce los libros · Our books</a>
+  </div>
+
+  <footer>Miranda &amp; Co. · My Little ABC Adventures · mirandaandco.world</footer>
+</main>
+
+<script>
+  // Edit this list to change the songs. Only the 11-character YouTube video IDs.
+  const SONGS = [
+    'Y88p4V_BCEU', // The ABC Song · Super Simple ABCs
+    'k-DRzVgbdSY', // Canción de las letras · Toobys Español
+    'kDdg2M1_EuE', // The Alphabet Is So Much Fun · Super Simple Songs
+    'KsT289W3ZNc', // La canción del abecedario de la A a la Z · Smile and Learn Español
+    'RJPNEH5kNH8', // Alphabet Song · Bounce Patrol
+    'VhGojegD43Y', // La canción del abecedario · English Tree Español
+    'x7q5JVdPTng', // The Alphabet Swing · Super Simple Songs
+    'D6EVnNVhQ2c', // La canción del abecedario en español · HeyKids
+    'YDzRAP7pCDE'  // El Abecedario y canciones infantiles · Canticos (bilingüe)
+  ];
+
+  const $ = id => document.getElementById(id);
+  const toggle = $('toggle');
+  $('count').textContent = SONGS.length + ' canciones del ABC · ABC songs';
+  let player, ready = false, started = false, playing = false, errors = 0;
+
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('player', {
+      width: 356, height: 200,
+      host: 'https://www.youtube-nocookie.com',
+      videoId: SONGS[0],
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { ready = true; },
+        onStateChange: onState,
+        onError: () => {
+          // Video removed or not embeddable: skip to the next one.
+          if (++errors < SONGS.length) setTimeout(nextSong, 600);
+        }
+      }
+    });
+  };
+
+  function currentIndex() {
+    if (!started) return 0;
+    const i = player.getPlaylistIndex();
+    return i >= 0 ? i : 0;
+  }
+
+  function updateInfo() {
+    const d = player.getVideoData ? player.getVideoData() : null;
+    if (d && d.title) $('title').textContent = d.title;
+    if (started) $('count').textContent = 'Canción ' + (currentIndex() + 1) + ' de ' + SONGS.length;
+  }
+
+  function onState(e) {
+    if (e.data === YT.PlayerState.PLAYING) {
+      playing = true; errors = 0;
+      toggle.textContent = '⏸'; toggle.setAttribute('aria-label', 'Pause');
+      updateInfo();
+    } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.CUED) {
+      playing = false;
+      toggle.textContent = '▶'; toggle.setAttribute('aria-label', 'Play');
+    } else if (e.data === YT.PlayerState.ENDED) {
+      playing = false;
+      toggle.textContent = '▶';
+      if (currentIndex() >= SONGS.length - 1) $('title').textContent = '¡Muy bien, explorador! ¿Otra vez? · Great job!';
+    }
+  }
+
+  function start() {
+    started = true;
+    player.loadPlaylist(SONGS, 0);
+  }
+
+  function nextSong() { if (!ready) return; if (!started) { start(); return; } player.nextVideo(); }
+  function prevSong() { if (!ready || !started) return; player.previousVideo(); }
+
+  toggle.addEventListener('click', () => {
+    if (!ready) return;
+    if (!started) { start(); return; }
+    playing ? player.pauseVideo() : player.playVideo();
+  });
+  $('next').addEventListener('click', nextSong);
+  $('prev').addEventListener('click', prevSong);
+</script>
+</body>
+</html>
